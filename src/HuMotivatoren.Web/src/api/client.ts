@@ -21,3 +21,28 @@ export async function motivate(req: MotivationRequest): Promise<MotivationRespon
   }
   return (await res.json()) as MotivationResponse
 }
+
+export type StatusLevel = 'ok' | 'degraded' | 'down' | 'not_configured'
+
+export interface StatusCheck {
+  name: string
+  status: StatusLevel
+  detail: string
+}
+
+export interface AppStatus {
+  overall: Exclude<StatusLevel, 'not_configured'>
+  version: string
+  environment: string
+  startedAt: string
+  uptimeSeconds: number
+  checks: StatusCheck[]
+}
+
+export async function getStatus(): Promise<AppStatus> {
+  const res = await fetch('/api/status')
+  if (!res.ok) {
+    throw new Error(`Status request failed: ${res.status}`)
+  }
+  return (await res.json()) as AppStatus
+}
