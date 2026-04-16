@@ -44,6 +44,7 @@ builder.Services.AddSingleton<PersonaFileLoader>();
 // A singleton here would capture one HttpClient and defeat the factory's
 // handler-rotation.
 builder.Services.AddScoped<IMotivationService, AzureOpenAiMotivationService>();
+builder.Services.AddScoped<IWeatherCommentService, AzureOpenAiWeatherCommentService>();
 
 // TimeProvider is used by the weather service cache and the weather status check.
 builder.Services.TryAddSingleton(TimeProvider.System);
@@ -85,6 +86,7 @@ app.UseCors();
 app.MapMotivationEndpoints();
 app.MapStatusEndpoints();
 app.MapWeatherEndpoints();
+app.MapWeatherCommentEndpoints();
 
 app.MapFallbackToFile("index.html");
 
