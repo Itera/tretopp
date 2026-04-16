@@ -1,9 +1,18 @@
 <script setup lang="ts">
-import { RouterView, RouterLink } from 'vue-router'
+import { computed } from 'vue'
+import { RouterView, RouterLink, useRoute } from 'vue-router'
+
+const route = useRoute()
+const isHomeRoute = computed(() => route.name === 'home')
 </script>
 
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50">
+  <div
+    :class="[
+      'min-h-screen',
+      isHomeRoute ? 'bg-transparent' : 'bg-gradient-to-br from-slate-50 via-white to-indigo-50',
+    ]"
+  >
     <header class="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
       <div class="container mx-auto px-4 py-4 flex items-center justify-between gap-4">
         <div class="flex items-center space-x-2">
