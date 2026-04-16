@@ -30,8 +30,20 @@ var azureOpts = new AzureOpenAiOptions
 };
 builder.Services.AddSingleton(azureOpts);
 
-// AzureOpenAIClient is thread-safe; singleton fits its lifetime guidance.
-builder.Services.AddSingleton<IMotivationService, AzureOpenAiMotivationService>();
+// Persona markdown files live next to the binary (see Content include in the
+// csproj). PERSONAS_PATH env var lets ops point elsewhere if needed.
+var personaOpts = new PersonaOptions
+{
+    PersonasPath = builder.Configuration["PERSONAS_PATH"]
+        ?? Path.Combine(AppContext.BaseDirectory, "personas"),
+};
+builder.Services.AddSingleton(personaOpts);
+builder.Services.AddSingleton<PersonaFileLoader>();
+
+// Scoped because it depends on IWeatherService (typed HttpClient, transient).
+// A singleton here would capture one HttpClient and defeat the factory's
+// handler-rotation.
+builder.Services.AddScoped<IMotivationService, AzureOpenAiMotivationService>();
 
 // TimeProvider is used by the weather service cache and the weather status check.
 builder.Services.TryAddSingleton(TimeProvider.System);

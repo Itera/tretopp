@@ -24,15 +24,14 @@ public class MotivationServiceTests
     }
 
     [Fact]
-    public void BuildUserContent_IncludesTaskAndOptionalPersona()
+    public void BuildUserContent_IncludesTaskOnly()
     {
-        var noPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter"));
-        Assert.Contains("lese nyheter", noPersona);
-        Assert.DoesNotContain("Persona", noPersona);
-
-        var withPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter", "sarkastisk kollega"));
-        Assert.Contains("lese nyheter", withPersona);
-        Assert.Contains("sarkastisk kollega", withPersona);
+        // Persona now travels in the system prompt (PersonaPrompt), so the
+        // user message is task-only.
+        var content = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter", "norwegian-king"));
+        Assert.Contains("lese nyheter", content);
+        Assert.DoesNotContain("Persona", content);
+        Assert.DoesNotContain("norwegian-king", content);
     }
 
     [Fact]
