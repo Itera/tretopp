@@ -61,7 +61,7 @@ interface LevelConfig {
   emoji: string
   description: string
   borderColor: string
-  bgColor: string
+  pastelBg: string
   textColor: string
   tier: string
   tierLimit: string
@@ -73,8 +73,8 @@ const levels: LevelConfig[] = [
     name: 'Chuck Norris',
     emoji: '🦾',
     description: 'Bold, action-oriented, humorous',
-    borderColor: 'border-orange-500',
-    bgColor: 'bg-orange-50',
+    borderColor: 'border-orange-400',
+    pastelBg: 'bg-orange-100/80',
     textColor: 'text-orange-700',
     tier: 'Free',
     tierLimit: '5 motivations/day',
@@ -84,9 +84,9 @@ const levels: LevelConfig[] = [
     name: 'Developer/QA',
     emoji: '💻',
     description: 'Technical, witty, code-focused',
-    borderColor: 'border-blue-500',
-    bgColor: 'bg-blue-50',
-    textColor: 'text-blue-700',
+    borderColor: 'border-sky-400',
+    pastelBg: 'bg-sky-100/80',
+    textColor: 'text-sky-700',
     tier: 'Pro',
     tierLimit: 'Unlimited',
   },
@@ -95,9 +95,9 @@ const levels: LevelConfig[] = [
     name: 'Kong Harald',
     emoji: '👑',
     description: 'Regal, sophisticated wisdom',
-    borderColor: 'border-yellow-600',
-    bgColor: 'bg-yellow-50',
-    textColor: 'text-yellow-800',
+    borderColor: 'border-violet-400',
+    pastelBg: 'bg-violet-100/80',
+    textColor: 'text-violet-700',
     tier: 'Enterprise',
     tierLimit: 'Unlimited + Custom AI',
   },
@@ -235,7 +235,7 @@ function rebuildTextPoints(): void {
     return
   }
 
-  textFontSize = clamp(Math.min(viewportWidth * 0.2, viewportHeight * 0.28), 140, 300)
+  textFontSize = clamp(Math.min(viewportWidth * 0.22, viewportHeight * 0.308), 154, 330)
   offscreenContext.clearRect(0, 0, viewportWidth, viewportHeight)
   offscreenContext.fillStyle = '#111827'
   offscreenContext.textAlign = 'center'
@@ -288,7 +288,7 @@ function resizeCanvas(): void {
   viewportWidth = window.innerWidth
   viewportHeight = window.innerHeight
   centerX = viewportWidth / 2
-  centerY = viewportHeight * 0.78
+  centerY = viewportHeight * 0.68
 
   const pixelRatio = clamp(window.devicePixelRatio || 1, 1, 2)
   canvas.width = Math.floor(viewportWidth * pixelRatio)
@@ -306,7 +306,7 @@ function resizeCanvas(): void {
   context.lineCap = 'round'
   context.lineJoin = 'round'
 
-  const baseRadius = Math.min(viewportWidth, viewportHeight) * 0.38
+  const baseRadius = Math.min(viewportWidth, viewportHeight) * 0.418
   orbitParticles = buildOrbitParticles(baseRadius)
   polygonRings = buildPolygonRings(baseRadius)
   strands = buildStrands(baseRadius)
@@ -631,7 +631,7 @@ onUnmounted(() => {
     <!-- Input view -->
     <div
       v-if="!result"
-      class="mx-auto max-w-4xl space-y-6 rounded-[32px] border border-white/70 bg-white/55 p-5 shadow-[0_30px_120px_rgba(99,102,241,0.12)] backdrop-blur-xl md:p-8"
+      class="mx-auto max-w-4xl space-y-6 rounded-[32px] border border-white/60 bg-gray-100/60 p-5 shadow-[0_30px_120px_rgba(99,102,241,0.10)] backdrop-blur-sm md:p-8"
     >
 
       <!-- Motivation level selector -->
@@ -644,8 +644,8 @@ onUnmounted(() => {
           :class="[
             'rounded-[24px] border-2 p-5 transition-all cursor-pointer backdrop-blur-sm',
             selectedLevel === level.id
-              ? `${level.borderColor} bg-white/45 shadow-lg ring-1 ring-white/80 backdrop-blur-sm`
-              : 'border-white/50 bg-white/40 hover:bg-white/55 hover:border-white/70 hover:shadow-md backdrop-blur-sm'
+              ? `${level.borderColor} ${level.pastelBg} shadow-lg ring-1 ring-white/80 backdrop-blur-sm`
+              : `${level.pastelBg} ${level.borderColor} border-opacity-40 hover:border-opacity-80 hover:shadow-md backdrop-blur-sm`
           ]"
         >
           <div class="flex flex-col items-center text-center space-y-2">
