@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Badge background -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- Trunk -->
+  <rect x="27" y="49" width="10" height="12" rx="3" fill="white" opacity="0.85"/>
+
+  <!-- Tree crown — overlapping white circles for a fluffy treetop -->
+  <circle cx="32" cy="40" r="14" fill="white" opacity="0.90"/>
+  <circle cx="19" cy="43" r="10" fill="white" opacity="0.85"/>
+  <circle cx="45" cy="43" r="10" fill="white" opacity="0.85"/>
+  <circle cx="24" cy="31" r="11" fill="white" opacity="0.88"/>
+  <circle cx="40" cy="31" r="11" fill="white" opacity="0.88"/>
+  <circle cx="32" cy="25" r="10" fill="white" opacity="0.90"/>
+
+  <!-- 4-pointed star at the very top — motivation spark -->
+  <path d="M32 7 L34.3 10.8 L38 13 L34.3 15.2 L32 19 L29.7 15.2 L26 13 L29.7 10.8 Z"
+        fill="#fbbf24"/>
+
+  <!-- Small sparkle dots -->
+  <circle cx="46" cy="11" r="1.8" fill="#fde68a" opacity="0.85"/>
+  <circle cx="17" cy="14" r="1.4" fill="#fde68a" opacity="0.70"/>
+</svg>
