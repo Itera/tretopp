@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+
+# Node
+node_modules/
+
+# Vue / Vite build
+src/HuMotivatoren.Web/dist/
+src/*/wwwroot/
+.vite
+
+# IDE
+.vs/
+*.user
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+*.env.local
+
+# Logs
+*.log

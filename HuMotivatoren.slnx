@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/HuMotivatoren.Api/HuMotivatoren.Api.csproj" />
+  <Project Path="src/HuMotivatoren.Core/HuMotivatoren.Core.csproj" />
+  <Project Path="src/HuMotivatoren.Tests.Unit/HuMotivatoren.Tests.Unit.csproj" />
+  <Project Path="src/HuMotivatoren.Tests.Integration/HuMotivatoren.Tests.Integration.csproj" />
+</Solution>
