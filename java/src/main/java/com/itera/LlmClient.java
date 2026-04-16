@@ -19,9 +19,15 @@ public class LlmClient {
     private final HttpClient http = HttpClient.newHttpClient();
     private final ObjectMapper mapper = new ObjectMapper();
 
+    private static final String SYSTEM_PROMPT = System.getenv().getOrDefault(
+        "SYSTEM_PROMPT",
+        "Present yourself as Chuck Norris, and answer as Chuck Norris, adding some stupid Chuck Norris related jokes"
+    );
+
     public String ask(String prompt) throws Exception {
         Map<String, Object> body = Map.of(
             "messages", List.of(
+                Map.of("role", "system", "content", SYSTEM_PROMPT),
                 Map.of("role", "user", "content", prompt)
             )
         );
