@@ -24,15 +24,33 @@ public class MotivationServiceTests
     }
 
     [Fact]
-    public void BuildUserContent_IncludesTaskAndOptionalPersona()
+    public void BuildUserContent_ContainsTaskOnly()
     {
         var noPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter"));
         Assert.Contains("lese nyheter", noPersona);
         Assert.DoesNotContain("Persona", noPersona);
 
-        var withPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter", "sarkastisk kollega"));
+        var withPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter", "chuck-norris"));
         Assert.Contains("lese nyheter", withPersona);
-        Assert.Contains("sarkastisk kollega", withPersona);
+        Assert.DoesNotContain("chuck-norris", withPersona);
+    }
+
+    [Fact]
+    public void GetSystemPrompt_KnownPersonas_ContainPersonaCharacter()
+    {
+        Assert.Contains("Chuck Norris", MotivationPrompt.GetSystemPrompt("chuck-norris"));
+        Assert.Contains("utvikler", MotivationPrompt.GetSystemPrompt("developer"), StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Kong Harald", MotivationPrompt.GetSystemPrompt("norwegian-king"));
+    }
+
+    [Fact]
+    public void GetSystemPrompt_UnknownPersona_ReturnsFallback()
+    {
+        var prompt = MotivationPrompt.GetSystemPrompt(null);
+        Assert.Contains("HuMotivatoren", prompt);
+
+        var unknown = MotivationPrompt.GetSystemPrompt("something-random");
+        Assert.Contains("HuMotivatoren", unknown);
     }
 
     [Fact]

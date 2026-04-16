@@ -35,7 +35,7 @@ public sealed class AzureOpenAiMotivationService : IMotivationService
     {
         var messages = new List<ChatMessage>
         {
-            new SystemChatMessage(MotivationPrompt.SystemPrompt),
+            new SystemChatMessage(MotivationPrompt.GetSystemPrompt(request.Persona)),
             new UserChatMessage(MotivationPrompt.BuildUserContent(request)),
         };
 
