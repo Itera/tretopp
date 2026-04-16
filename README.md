@@ -58,6 +58,25 @@ intelligent humor, configurable views.
 - Docker (optional but recommended for running the full app)
 - Git
 
+## Local setup
+
+HuMotivatoren talks to Azure OpenAI. Before running, copy the example env file
+and fill in your Azure values:
+
+```sh
+cp .env.example .env
+# edit .env: AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_DEPLOYMENT, AZURE_OPENAI_API_KEY
+```
+
+Then in two terminals:
+
+```sh
+dotnet run --project src/HuMotivatoren.Api           # backend on :5099
+cd src/HuMotivatoren.Web && npm run dev              # frontend on :5173
+```
+
+`.env` is gitignored; only `.env.example` is committed.
+
 ## Quick start (clone + run)
 
 ```sh

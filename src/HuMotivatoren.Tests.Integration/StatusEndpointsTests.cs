@@ -1,14 +1,16 @@
 using System.Net;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace HuMotivatoren.Tests.Integration;
 
-public class StatusEndpointsTests : IClassFixture<WebApplicationFactory<Program>>
+// Uses FakeMotivationWebApplicationFactory so the motivation check resolves a fake
+// IMotivationService instead of the real Azure-backed one, which would throw at
+// construction when AZURE_OPENAI_* env vars are absent in CI.
+public class StatusEndpointsTests : IClassFixture<FakeMotivationWebApplicationFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly FakeMotivationWebApplicationFactory _factory;
 
-    public StatusEndpointsTests(WebApplicationFactory<Program> factory)
+    public StatusEndpointsTests(FakeMotivationWebApplicationFactory factory)
     {
         _factory = factory;
     }

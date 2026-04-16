@@ -9,9 +9,9 @@ public static class MotivationEndpoints
     {
         var group = routes.MapGroup("/api/motivate");
 
-        group.MapPost("/", (MotivationRequest request, MotivationService service) =>
+        group.MapPost("/", async (MotivationRequest request, IMotivationService service, CancellationToken ct) =>
         {
-            var response = service.Motivate(request);
+            var response = await service.MotivateAsync(request, ct);
             return Results.Ok(response);
         });
 

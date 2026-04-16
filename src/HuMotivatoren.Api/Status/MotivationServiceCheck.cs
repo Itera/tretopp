@@ -19,11 +19,11 @@ public sealed class MotivationServiceCheck : IStatusCheck
         try
         {
             using var scope = _scopeFactory.CreateScope();
-            var service = scope.ServiceProvider.GetRequiredService<MotivationService>();
+            var service = scope.ServiceProvider.GetRequiredService<IMotivationService>();
             var ok = service is not null;
             return Task.FromResult(ok
-                ? new StatusCheckResult(Name, StatusLevel.Ok, "MotivationService resolvable")
-                : new StatusCheckResult(Name, StatusLevel.Down, "MotivationService not resolvable"));
+                ? new StatusCheckResult(Name, StatusLevel.Ok, $"IMotivationService resolvable ({service!.GetType().Name})")
+                : new StatusCheckResult(Name, StatusLevel.Down, "IMotivationService not resolvable"));
         }
         catch (Exception ex)
         {
