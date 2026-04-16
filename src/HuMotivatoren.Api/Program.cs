@@ -1,5 +1,7 @@
 using HuMotivatoren.Api.Endpoints;
+using HuMotivatoren.Api.Status;
 using HuMotivatoren.Core.Services;
+using HuMotivatoren.Core.Status;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +10,11 @@ logger.LogInformation("Starting HuMotivatoren API — Environment: {Env}", build
 
 builder.Services.AddScoped<MotivationService>();
 builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton(new StartupInfo(DateTimeOffset.UtcNow));
+builder.Services.AddSingleton<IStatusCheck, ApiCheck>();
+builder.Services.AddSingleton<IStatusCheck, DatabaseCheck>();
+builder.Services.AddSingleton<IStatusCheck, MotivationServiceCheck>();
 
 var app = builder.Build();
 
@@ -20,6 +27,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.MapMotivationEndpoints();
+app.MapStatusEndpoints();
 
 app.MapFallbackToFile("index.html");
 
