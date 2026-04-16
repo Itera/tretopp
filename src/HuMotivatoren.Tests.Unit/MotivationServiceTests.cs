@@ -3,37 +3,75 @@ using HuMotivatoren.Core.Services;
 
 namespace HuMotivatoren.Tests.Unit;
 
+/// <summary>
+/// Covers the pure prompt/parse helpers used by AzureOpenAiMotivationService.
+/// Tests stay offline — no Azure client is constructed.
+/// </summary>
 public class MotivationServiceTests
 {
     [Fact]
-    public void Motivate_ReturnsHeadlineContainingTheTask()
+    public void ResolveTask_TrimsAndReturnsInput()
     {
-        var service = new MotivationService();
+        Assert.Equal("spille fotball", MotivationPrompt.ResolveTask("  spille fotball  "));
+    }
 
-        var result = service.Motivate(new MotivationRequest("spille fotball"));
+    [Fact]
+    public void ResolveTask_EmptyOrWhitespace_FallsBackToDefaultPhrase()
+    {
+        Assert.Equal(MotivationPrompt.DefaultTaskFallback, MotivationPrompt.ResolveTask("  "));
+        Assert.Equal(MotivationPrompt.DefaultTaskFallback, MotivationPrompt.ResolveTask(null));
+        Assert.Contains("whatever", MotivationPrompt.DefaultTaskFallback, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void BuildUserContent_IncludesTaskAndOptionalPersona()
+    {
+        var noPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter"));
+        Assert.Contains("lese nyheter", noPersona);
+        Assert.DoesNotContain("Persona", noPersona);
+
+        var withPersona = MotivationPrompt.BuildUserContent(new MotivationRequest("lese nyheter", "sarkastisk kollega"));
+        Assert.Contains("lese nyheter", withPersona);
+        Assert.Contains("sarkastisk kollega", withPersona);
+    }
+
+    [Fact]
+    public void ParseResponse_DeserializesWellFormedJson()
+    {
+        const string json = """
+            {
+              "headline": "Tid for å knuse: spille fotball",
+              "pep": "Du er klar!",
+              "facts": ["Fakta 1", "Fakta 2"],
+              "suggestions": ["Forslag 1", "Forslag 2"]
+            }
+            """;
+
+        var result = MotivationPrompt.ParseResponse(json);
 
         Assert.Contains("spille fotball", result.Headline);
-    }
-
-    [Fact]
-    public void Motivate_ReturnsNonEmptyFactsAndSuggestions()
-    {
-        var service = new MotivationService();
-
-        var result = service.Motivate(new MotivationRequest("lese nyheter"));
-
-        Assert.NotEmpty(result.Facts);
-        Assert.NotEmpty(result.Suggestions);
         Assert.False(string.IsNullOrWhiteSpace(result.Pep));
+        Assert.Equal(2, result.Facts.Count);
+        Assert.Equal(2, result.Suggestions.Count);
     }
 
     [Fact]
-    public void Motivate_WithEmptyTask_FallsBackToDefaultPhrase()
+    public void ParseResponse_MissingHeadline_Throws()
     {
-        var service = new MotivationService();
+        const string json = """
+            {
+              "pep": "Noe",
+              "facts": ["a", "b"],
+              "suggestions": ["c", "d"]
+            }
+            """;
 
-        var result = service.Motivate(new MotivationRequest("  "));
+        Assert.Throws<InvalidOperationException>(() => MotivationPrompt.ParseResponse(json));
+    }
 
-        Assert.Contains("whatever", result.Headline, StringComparison.OrdinalIgnoreCase);
+    [Fact]
+    public void ParseResponse_EmptyString_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => MotivationPrompt.ParseResponse(""));
     }
 }
