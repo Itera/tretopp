@@ -32,6 +32,13 @@ import { RouterView, RouterLink } from 'vue-router'
           >
             Status
           </RouterLink>
+          <RouterLink
+            to="/weather"
+            class="text-gray-500 hover:text-indigo-600"
+            active-class="text-indigo-600 font-medium"
+          >
+            Weather
+          </RouterLink>
           <span class="text-sm text-gray-500 hidden sm:block">Ditt (u)profesjonelle motivasjonsverktøy</span>
         </nav>
       </div>
