@@ -3,9 +3,9 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { motivate, type MotivationResponse } from '../api/client'
 import WeatherWidget from '../components/WeatherWidget.vue'
-import { usePersonaSound } from '../composables/usePersonaSound'
+import { usePersonaSounds } from '../composables/usePersonaSounds'
 
-usePersonaSound('/sounds/norwegian-king.mp3')
+const { playAnswer } = usePersonaSounds('/sounds/norwegian-king-entry.mp3', '/sounds/norwegian-king-answer.mp3')
 
 const router = useRouter()
 const task = ref('')
@@ -34,6 +34,7 @@ async function submit() {
   pickRandomImage()
   try {
     result.value = await motivate({ task: task.value, persona: 'norwegian-king' })
+    playAnswer()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Unknown error'
   } finally {

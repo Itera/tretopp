@@ -3,9 +3,9 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { motivate, type MotivationResponse } from '../api/client'
 import WeatherWidget from '../components/WeatherWidget.vue'
-import { usePersonaSound } from '../composables/usePersonaSound'
+import { usePersonaSounds } from '../composables/usePersonaSounds'
 
-usePersonaSound('/sounds/developer.mp3')
+const { playAnswer } = usePersonaSounds('/sounds/developer-entry.mp3', '/sounds/developer-answer.mp3')
 
 const router = useRouter()
 const task = ref('')
@@ -21,6 +21,7 @@ async function submit() {
   submittedTask.value = task.value
   try {
     result.value = await motivate({ task: task.value, persona: 'developer' })
+    playAnswer()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Unknown error'
   } finally {
