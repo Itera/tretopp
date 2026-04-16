@@ -108,7 +108,7 @@ function reset() {
           v-for="level in levels"
           :key="level.id"
           type="button"
-          @click="level.id === 'developer' ? router.push('/dev-qa') : level.id === 'chuck-norris' ? router.push('/chuck-norris') : (selectedLevel = level.id)"
+          @click="level.id === 'developer' ? router.push('/dev-qa') : level.id === 'chuck-norris' ? router.push('/chuck-norris') : level.id === 'norwegian-king' ? router.push('/kong-harald') : (selectedLevel = level.id)"
           :class="[
             'p-5 rounded-xl border-2 transition-all cursor-pointer',
             selectedLevel === level.id
