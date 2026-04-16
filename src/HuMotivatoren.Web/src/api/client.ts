@@ -82,3 +82,25 @@ export async function getWeather(lat: number, lon: number): Promise<WeatherSnaps
   }
   return (await res.json()) as WeatherSnapshot
 }
+
+export interface WeatherCommentResponse {
+  comment: string
+  attribution: string
+}
+
+export async function getWeatherComment(
+  persona: string,
+  lat: number,
+  lon: number,
+): Promise<WeatherCommentResponse> {
+  const params = new URLSearchParams({
+    persona,
+    lat: String(lat),
+    lon: String(lon),
+  })
+  const res = await fetch(`/api/weather-comment?${params.toString()}`)
+  if (!res.ok) {
+    throw new Error(`Weather comment request failed: ${res.status}`)
+  }
+  return (await res.json()) as WeatherCommentResponse
+}

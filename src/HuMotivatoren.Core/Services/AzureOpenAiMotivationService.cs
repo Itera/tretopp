@@ -48,7 +48,7 @@ public sealed class AzureOpenAiMotivationService : IMotivationService
 
     public async Task<MotivationResponse> MotivateAsync(MotivationRequest request, CancellationToken ct = default)
     {
-        var systemTemplate = _personas.LoadSystemTemplate();
+        var systemTemplate = _personas.LoadMotivationSystemTemplate();
         var personaMd = _personas.TryLoadPersona(request.Persona);
         var weather = await TryFetchWeatherAsync(ct).ConfigureAwait(false);
 

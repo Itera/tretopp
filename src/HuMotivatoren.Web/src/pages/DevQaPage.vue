@@ -2,6 +2,10 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { motivate, type MotivationResponse } from '../api/client'
+import WeatherWidget from '../components/WeatherWidget.vue'
+import { usePersonaSound } from '../composables/usePersonaSound'
+
+usePersonaSound('/sounds/developer.mp3')
 
 const router = useRouter()
 const task = ref('')
@@ -50,6 +54,12 @@ function reset() {
         ← back
       </button>
     </div>
+
+    <!-- Weather widget -->
+    <WeatherWidget
+      persona="developer"
+      theme-class="border-gray-800 bg-gray-900 text-green-300 font-mono"
+    />
 
     <!-- Input view -->
     <div v-if="!result" class="space-y-4">
