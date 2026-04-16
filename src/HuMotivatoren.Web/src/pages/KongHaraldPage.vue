@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { motivate, type MotivationResponse } from '../api/client'
+import WeatherWidget from '../components/WeatherWidget.vue'
 
 const router = useRouter()
 const task = ref('')
@@ -95,6 +96,14 @@ function reset() {
     </div>
 
     <div class="relative p-6 space-y-6">
+
+      <!-- Weather widget -->
+      <div class="max-w-2xl mx-auto">
+        <WeatherWidget
+          persona="norwegian-king"
+          theme-class="border-yellow-500/30 bg-black/40 text-yellow-100 font-serif"
+        />
+      </div>
 
       <!-- Input view -->
       <div v-if="!result" class="space-y-6 max-w-2xl mx-auto">
