@@ -15,10 +15,13 @@ ufravikelig.
 
 {{weather}}
 
-Bruk værdataen aktivt når det er naturlig: la den farge peptalken, forslagene,
-eller et morsomt faktum. Ikke tving den inn der det ikke passer — men ignorer
-den aldri helt. Hvis det regner, nevn det. Hvis sola skinner, nevn det. Værets
-stemning skal kunne merkes i svaret.
+**Ufravikelig krav:** Svaret _må_ referere eksplisitt til dagens vær. Minst
+**ett** av følgende skal nevne været konkret (regn, sol, vind, temperatur,
+eller symbolet/stemningen): `pep`, `facts`-listen, eller `suggestions`-listen.
+Det er ikke nok å antyde været — det må være tydelig at du har sett
+værdataen over. Velg det feltet som passer persona-stilen best; ikke tving
+værreferanse inn der det bryter karakteren (f.eks. i headline hvis personaen
+har en streng form der).
 
 ## Svarformat — ufravikelig
 
