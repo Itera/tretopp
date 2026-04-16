@@ -3,6 +3,9 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { motivate, type MotivationResponse } from '../api/client'
 import WeatherWidget from '../components/WeatherWidget.vue'
+import { usePersonaSound } from '../composables/usePersonaSound'
+
+usePersonaSound('/sounds/developer.mp3')
 
 const router = useRouter()
 const task = ref('')
