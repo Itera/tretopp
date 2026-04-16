@@ -3,14 +3,14 @@ using System.Text.Json;
 
 namespace HuMotivatoren.Tests.Integration;
 
-// Uses FakeMotivationWebApplicationFactory so the motivation check resolves a fake
-// IMotivationService instead of the real Azure-backed one, which would throw at
-// construction when AZURE_OPENAI_* env vars are absent in CI.
-public class StatusEndpointsTests : IClassFixture<FakeMotivationWebApplicationFactory>
+// Uses FakeWebApplicationFactory so the motivation and weather checks resolve
+// deterministic fakes instead of the real Azure / met.no-backed implementations,
+// which would throw (Azure) or hit the network (met.no) in CI.
+public class StatusEndpointsTests : IClassFixture<FakeWebApplicationFactory>
 {
-    private readonly FakeMotivationWebApplicationFactory _factory;
+    private readonly FakeWebApplicationFactory _factory;
 
-    public StatusEndpointsTests(FakeMotivationWebApplicationFactory factory)
+    public StatusEndpointsTests(FakeWebApplicationFactory factory)
     {
         _factory = factory;
     }
@@ -46,9 +46,11 @@ public class StatusEndpointsTests : IClassFixture<FakeMotivationWebApplicationFa
         Assert.Contains("api", byName.Keys);
         Assert.Contains("database", byName.Keys);
         Assert.Contains("motivation", byName.Keys);
+        Assert.Contains("weather", byName.Keys);
 
         Assert.Equal("ok", byName["api"].GetProperty("status").GetString());
         Assert.Equal("not_configured", byName["database"].GetProperty("status").GetString());
         Assert.Equal("ok", byName["motivation"].GetProperty("status").GetString());
+        Assert.Equal("ok", byName["weather"].GetProperty("status").GetString());
     }
 }

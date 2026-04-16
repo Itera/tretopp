@@ -46,3 +46,39 @@ export async function getStatus(): Promise<AppStatus> {
   }
   return (await res.json()) as AppStatus
 }
+
+export interface WeatherNow {
+  time: string
+  airTemperatureC: number
+  windSpeedMs: number
+  windGustMs: number | null
+  windFromDegrees: number
+  precipitationMm: number | null
+  symbolCode: string
+}
+
+export interface WeatherDay {
+  date: string
+  temperatureMinC: number
+  temperatureMaxC: number
+  totalPrecipitationMm: number
+  symbolCode: string
+}
+
+export interface WeatherSnapshot {
+  latitude: number
+  longitude: number
+  fetchedAt: string
+  now: WeatherNow
+  today: WeatherDay
+  tomorrow: WeatherDay
+  attribution: string
+}
+
+export async function getWeather(lat: number, lon: number): Promise<WeatherSnapshot> {
+  const res = await fetch(`/api/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`)
+  if (!res.ok) {
+    throw new Error(`Weather request failed: ${res.status}`)
+  }
+  return (await res.json()) as WeatherSnapshot
+}

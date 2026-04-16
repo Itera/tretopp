@@ -31,7 +31,3 @@ public sealed class MotivationServiceCheck : IStatusCheck
         }
     }
 }
-
-// Extension point: to add external-API checks (e.g. met.no weather), create a new
-// IStatusCheck implementation here and register it in Program.cs. Keep timeouts short —
-// the endpoint applies a per-check timeout and marks timeouts as Degraded.
