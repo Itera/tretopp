@@ -40,7 +40,7 @@ builder.Services.TryAddSingleton(TimeProvider.System);
 builder.Services.AddHttpClient<IWeatherService, MetNoWeatherService>(c =>
 {
     c.BaseAddress = new Uri("https://api.met.no/weatherapi/locationforecast/2.0/");
-    c.DefaultRequestHeaders.UserAgent.ParseAdd("HuMotivatoren/0.1 github.com/Itera/tretopp");
+    c.DefaultRequestHeaders.UserAgent.ParseAdd(MetNoWeatherService.UserAgent);
     c.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
     c.Timeout = TimeSpan.FromSeconds(10);
 });

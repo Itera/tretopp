@@ -34,6 +34,11 @@ public sealed class WeatherApiException : Exception
 /// </summary>
 public sealed class MetNoWeatherService : IWeatherService
 {
+    // RFC 7231 product[/version] + URL-in-comment — met.no rejects generic UAs.
+    // Shared here so Program.cs wires the HttpClient with the same string the
+    // test suite validates.
+    public const string UserAgent = "HuMotivatoren/0.1 (+https://github.com/Itera/tretopp)";
+
     private const string Attribution = "Weather data from MET Norway (CC BY 4.0)";
 
     // Day boundaries are computed in UTC — we don't try to honour the caller's

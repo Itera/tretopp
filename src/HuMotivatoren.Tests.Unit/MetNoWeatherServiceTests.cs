@@ -124,6 +124,17 @@ public class MetNoWeatherServiceTests
     }
 
     [Fact]
+    public void UserAgent_Constant_Parses_Per_Rfc7231()
+    {
+        // Regression guard: met.no 403s anonymous UAs, and ParseAdd throws at
+        // HttpClient-construction time (not at test time via FakeHttpMessageHandler),
+        // so live-boot is the only thing that would otherwise catch a bad string.
+        using var client = new HttpClient();
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(MetNoWeatherService.UserAgent);
+        Assert.NotEmpty(client.DefaultRequestHeaders.UserAgent);
+    }
+
+    [Fact]
     public async Task Parses_Now_Fields()
     {
         var service = Build(out var handler, out _);
