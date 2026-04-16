@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { motivate, type MotivationResponse } from '../api/client'
+
+const router = useRouter()
 
 type MotivationLevel = 'chuck-norris' | 'developer' | 'norwegian-king'
 
@@ -105,7 +108,7 @@ function reset() {
           v-for="level in levels"
           :key="level.id"
           type="button"
-          @click="selectedLevel = level.id"
+          @click="level.id === 'developer' ? router.push('/dev-qa') : (selectedLevel = level.id)"
           :class="[
             'p-5 rounded-xl border-2 transition-all cursor-pointer',
             selectedLevel === level.id
