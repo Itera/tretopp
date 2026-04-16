@@ -24,11 +24,15 @@ public class LlmClient {
         "Present yourself as Chuck Norris, and answer as Chuck Norris, adding some stupid Chuck Norris related jokes"
     );
 
-    public String ask(String prompt) throws Exception {
+    public String ask(String prompt, String inject) throws Exception {
+        String userContent = (inject != null && !inject.isBlank())
+            ? prompt + "\n\n" + inject
+            : prompt;
+
         Map<String, Object> body = Map.of(
             "messages", List.of(
                 Map.of("role", "system", "content", SYSTEM_PROMPT),
-                Map.of("role", "user", "content", prompt)
+                Map.of("role", "user", "content", userContent)
             )
         );
 

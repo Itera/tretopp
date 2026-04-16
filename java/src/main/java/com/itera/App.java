@@ -15,7 +15,8 @@ public class App {
                 ctx.status(400).result("Missing query parameter: prompt");
                 return;
             }
-            String response = llmClient.ask(prompt);
+            String inject = ctx.queryParam("inject");
+            String response = llmClient.ask(prompt, inject);
             ctx.result(response);
         });
     }
