@@ -15,4 +15,15 @@
     <ProjectReference Include="..\HuMotivatoren.Core\HuMotivatoren.Core.csproj" />
   </ItemGroup>
 
+  <!-- Ship persona markdown next to the binary so the loader can read them
+       with AppContext.BaseDirectory + "personas/". The files live at repo
+       root; %(Filename)%(Extension) flattens the copy. -->
+  <ItemGroup>
+    <Content Include="..\..\personas\*.md">
+      <Link>personas\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
